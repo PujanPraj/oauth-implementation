@@ -1,0 +1,22 @@
+
+// use prisma-8
+
+model User {
+  id             Int             @id @default(autoincrement())
+  name           String?
+  email          String?         @unique
+  socialAccounts SocialAccount[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @onCreate(now()) @onUpdate(now())
+}
+
+model SocialAccount {
+  id                Int      @id @default(autoincrement())
+  provider          String
+  providerAccountId String
+
+  userId            Int
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
